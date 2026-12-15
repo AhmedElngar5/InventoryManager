@@ -1,0 +1,42 @@
+@model CategoryIndexViewModel
+
+<div data-current-page="@Model.Pagination.CurrentPage">
+    @if (!Model.Categories.Any())
+    {
+        <div class="alert alert-info mb-0">
+            No categories match your search criteria.
+        </div>
+    }
+    else
+    {
+        <div class="card table-card mb-3">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Categories)
+                        {
+                            <tr>
+                                <td class="fw-medium">@item.Name</td>
+                                <td class="text-muted">@(string.IsNullOrWhiteSpace(item.Description) ? "-" : item.Description)</td>
+                                <td class="text-end text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary btn-ajax-details" data-id="@item.Id">Details</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary btn-ajax-edit" data-id="@item.Id">Edit</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-ajax-delete" data-id="@item.Id">Delete</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <partial name="_PaginationPartial" model="Model.Pagination" />
+    }
+</div>
